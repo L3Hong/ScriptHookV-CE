@@ -1,0 +1,48 @@
+LIBRARY ScriptHookV
+EXPORTS
+    scriptRegister @102
+    scriptRegisterAdditionalThread @103
+    scriptUnregister @104
+    scriptWait @105
+    nativeInit @106
+    nativePush64 @107
+    nativeCall @108
+    getGlobalPtr @109
+    getGameVersion=ScriptHookVCEGetGameVersionImpl @110
+    getGameVersionInfo @111
+    scriptsAreLaunchedUsingReloading @112
+    nativeCanExecuteInThisContext @113
+    keyboardHandlerRegister @114
+    keyboardHandlerUnregister @115
+    ?keyboardHandlerRegister@@YAXP6AXKGEHHHH@Z@Z=keyboardHandlerRegister @7
+    ?keyboardHandlerUnregister@@YAXP6AXKGEHHHH@Z@Z=keyboardHandlerUnregister @8
+    ?nativeCanExecuteInThisContext@@YA_NXZ=nativeCanExecuteInThisContext @10
+    ?getGameVersionInfo@@YA?AUGameVersionInfo@@XZ=getGameVersionInfo @4
+    ?scriptsAreLaunchedUsingReloading@@YA_NXZ=scriptsAreLaunchedUsingReloading @20
+    getScriptHandleBaseAddress @116
+    worldGetAllPeds @117
+    worldGetAllVehicles @118
+    worldGetAllObjects @119
+    worldGetAllPickups @120
+
+    ?scriptRegister@@YAXPEAUHINSTANCE__@@P6AXXZ@Z=scriptRegister @15
+    ?scriptRegisterAdditionalThread@@YAXPEAUHINSTANCE__@@P6AXXZ@Z=scriptRegisterAdditionalThread @16
+    ?scriptUnregister@@YAXP6AXXZ@Z=scriptUnregisterFunction @17
+    ?scriptUnregister@@YAXPEAUHINSTANCE__@@@Z=scriptUnregister @18
+    ?scriptWait@@YAXK@Z=scriptWait @19
+    ?nativeInit@@YAX_K@Z=nativeInit @11
+    ?nativePush64@@YAX_K@Z=nativePush64 @12
+    ?nativeCall@@YAPEA_KXZ=nativeCall @9
+    ?getGlobalPtr@@YAPEA_KH@Z=getGlobalPtr @5
+    ?getGameVersion@@YA?AW4eGameVersion@@XZ=ScriptHookVCEGetGameVersionImpl @3
+    ?getScriptHandleBaseAddress@@YAPEAEH@Z=getScriptHandleBaseAddress @6
+    ?worldGetAllPeds@@YAHPEAHH@Z=worldGetAllPeds @22
+    ?worldGetAllVehicles@@YAHPEAHH@Z=worldGetAllVehicles @24
+    ?worldGetAllObjects@@YAHPEAHH@Z=worldGetAllObjects @21
+    ?worldGetAllPickups@@YAHPEAHH@Z=worldGetAllPickups @23
+    scriptUnregisterFunction @131
+
+    ?createTexture@@YAHPEBD@Z @1
+    ?drawTexture@@YAXHHHHMMMMMMMMMMMM@Z @2
+    ?presentCallbackRegister@@YAXP6AXPEAX@Z@Z @13
+    ?presentCallbackUnregister@@YAXP6AXPEAX@Z@Z @14
