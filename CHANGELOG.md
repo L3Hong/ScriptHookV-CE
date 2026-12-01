@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Select exact build profiles and explicit runtime backends through a catalogue,
+  separating shared startup/SDK services from the existing 3889 implementation.
+- Make signature auditing and PE snapshots accept the selected profile, and
+  document the extension points for Legacy updates and future Enhanced support.
+
+- Centralize searchable game signatures and report their status at startup,
+  including diagnostic scans of updated executables before build rejection.
+- Share strict pattern parsing and byte matching, separate Windows snapshots
+  from context publication, and retain independent runtime admission checks.
+- Standardize handwritten C++ formatting and document the source/update workflow.
+- Freeze DLL export names and ordinals in regression manifests, explicitly pin
+  production marker ordinals, and add engine and SDK linkage checks.
+
 - Package the public SDK with a standalone Visual Studio ASI starter project.
 - Discover ASI plugins in both the game root and `ASI` subdirectory, with root
   precedence for duplicate filenames and one load per physical file.

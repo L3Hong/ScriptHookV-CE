@@ -84,6 +84,9 @@ Bug reports, compatibility reports and focused contributions are welcome. Includ
 the game version, build information, installed ASIs and relevant log excerpts.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+For the source map, centralized signature catalogue, startup diagnostics and
+update workflow, see [Maintaining the runtime](docs/MAINTAINING.md).
+
 ## License
 
 See [LICENSE](LICENSE) for the project license and

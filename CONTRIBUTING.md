@@ -9,9 +9,13 @@ their verification in a contribution. Keep private game data, proprietary SDK
 archives, binaries, dumps, research material and local configuration out of the
 repository. Do not submit code or data without the necessary redistribution rights.
 
-Use the surrounding C++ style, four-space indentation and concise comments for
+Use `.clang-format`, four-space indentation and concise comments for
 ABI, synchronization, ownership and engine assumptions. Avoid cosmetic rewrites
 of working runtime logic.
+
+Read [the maintenance guide](docs/MAINTAINING.md) before changing build profiles,
+signatures, startup admission or export definitions. Run the CTest export and
+engine regression checks with the build you submit.
 
 Compatibility reports should include the exact game version, compiler/build
 identity, Windows version, installed ASIs and relevant log excerpts. Remove
