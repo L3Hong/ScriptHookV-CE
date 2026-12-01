@@ -1,0 +1,6 @@
+# Baseline export names and ordinals, captured before the maintainability refactor.
+1 DirectInput8Create
+2 DllCanUnloadNow
+3 DllGetClassObject
+4 DllRegisterServer
+5 DllUnregisterServer

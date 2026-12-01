@@ -1,5 +1,8 @@
 LIBRARY ScriptHookV
 EXPORTS
+    ScriptHookVCEProductionGraphicsV1 @25
+    ScriptHookVCEProductionPoolsV1 @26
+    ScriptHookVCEProductionPolicyV1 @126
     scriptRegister @102
     scriptRegisterAdditionalThread @103
     scriptUnregister @104

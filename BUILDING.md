@@ -17,6 +17,7 @@ provided as a configuration option but has not been compiled in this environment
 ```powershell
 cmake --preset windows-x64-vs2026
 cmake --build --preset release-vs2026 --parallel
+ctest --preset release-vs2026
 ```
 
 Outputs:
@@ -32,6 +33,7 @@ build/vs2026/lib/Release/ScriptHookV.lib
 ```powershell
 cmake --preset windows-x64
 cmake --build --preset release --parallel
+ctest --preset release
 ```
 
 Outputs use `build/vs2022` instead of `build/vs2026`. The corresponding Debug
@@ -62,6 +64,11 @@ without installing CMake or obtaining the runtime source.
 Release uses `/O2`, `/MD`, link-time optimization, `/W4 /WX`, `/sdl`, CFG, ASLR
 and DEP. Release binaries omit debug records so they do not embed local PDB paths.
 There is no deployment, game launch, private tooling or network download step.
+
+Offline tests are enabled by default. CTest checks pattern parsing, section
+scanning and signature admission, and compares both DLL export tables against
+the checked-in compatibility manifests. Configure with `-DBUILD_TESTING=OFF`
+to omit the test executable. See [MAINTAINING.md](docs/MAINTAINING.md) for details.
 
 To stage built files and SDK headers locally:
 

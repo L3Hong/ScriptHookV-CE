@@ -50,3 +50,8 @@ add_custom_target(package-sdk ALL
 install(TARGETS ScriptHookV dinput8 RUNTIME DESTINATION bin ARCHIVE DESTINATION sdk/lib)
 install(DIRECTORY sdk/include/ DESTINATION sdk/include)
 install(FILES LICENSE THIRD_PARTY_NOTICES.md DESTINATION .)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
