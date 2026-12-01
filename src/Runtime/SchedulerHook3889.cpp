@@ -2,7 +2,7 @@
 #include "../Graphics/DevelopmentGraphics.h"
 #include "../Graphics/ScriptReloadTracker.h"
 #include "../Engine/GameBuildProfile3889.h"
-#include "../Engine/GameBuildContextWin.h"
+#include "../Engine/Legacy3889ContextWin.h"
 #include "../Engine/BuildFingerprint.h"
 #include "SchedulerHook.h"
 #include "ScriptThreadContext3889.h"
@@ -32,7 +32,6 @@
 namespace scripthookv_ce::runtime {
 bool IsBuiltinStoryValidator(ScriptHookVCEStoryModeValidator) noexcept;
 }
-#pragma comment(linker, "/export:ScriptHookVCEProductionPolicyV1,@126")
 extern "C" __declspec(dllexport) std::uint32_t __cdecl ScriptHookVCEProductionPolicyV1() noexcept {
     return 1;
 }

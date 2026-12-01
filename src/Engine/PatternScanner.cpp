@@ -1,4 +1,5 @@
 #include "PatternScanner.h"
+#include "BytePattern.h"
 #include "../Runtime/PoolCodeLifetime.h"
 #include <sstream>
 #include <string>
@@ -8,55 +9,74 @@
 #include <cstring>
 namespace scripthookv_ce::engine {
 Pattern ParsePattern(const char *text) {
-    Pattern p;
-    std::istringstream in(text);
-    std::string t;
-    while (in >> t) {
-        if (t == "?" || t == "??") {
-            p.bytes.push_back(0);
-            p.mask.push_back(false);
-        } else {
-            p.bytes.push_back((std::uint8_t)std::stoul(t, nullptr, 16));
-            p.mask.push_back(true);
-        }
+    if (!text)
+        throw std::invalid_argument("Null byte pattern");
+    const auto parsed = ParseBytePattern(text);
+    if (!parsed)
+        throw std::invalid_argument("Malformed byte pattern");
+    Pattern result;
+    for (const int byte : *parsed) {
+        result.bytes.push_back(static_cast<std::uint8_t>(byte < 0 ? 0 : byte));
+        result.mask.push_back(byte >= 0);
     }
-    return p;
+    return result;
 }
-std::vector<Match> ScanModule(HMODULE module, const Pattern &p, std::size_t maxMatches) {
-    std::vector<Match> out;
-    if (!module || p.bytes.empty() || p.bytes.size() != p.mask.size())
-        return out;
-    auto *base = (std::uint8_t *)module;
-    auto *dos = (IMAGE_DOS_HEADER *)base;
-    if (dos->e_magic != IMAGE_DOS_SIGNATURE)
-        return out;
-    auto *nt = (IMAGE_NT_HEADERS64 *)(base + dos->e_lfanew);
-    if (nt->Signature != IMAGE_NT_SIGNATURE)
-        return out;
-    for (auto &s : std::span<IMAGE_SECTION_HEADER>(
-             (IMAGE_SECTION_HEADER *)((std::uint8_t *)&nt->OptionalHeader + nt->FileHeader.SizeOfOptionalHeader),
-             nt->FileHeader.NumberOfSections)) {
-        if (!(s.Characteristics & IMAGE_SCN_MEM_EXECUTE))
+
+std::vector<Match> ScanModule(HMODULE module, const Pattern &pattern, std::size_t maxMatches) {
+    std::vector<Match> matches;
+    if (!module || !maxMatches || pattern.bytes.empty() || pattern.bytes.size() != pattern.mask.size())
+        return matches;
+
+    // ReadProcessMemory contains invalid handles/headers rather than directly
+    // dereferencing a potentially stale module or an unreadable code page.
+    const auto base = reinterpret_cast<std::uintptr_t>(module);
+    const auto read = [](std::uintptr_t address, void *out, std::size_t size) {
+        SIZE_T done{};
+        return address && size <= UINTPTR_MAX - address &&
+               ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<const void *>(address), out, size, &done) &&
+               done == size;
+    };
+    IMAGE_DOS_HEADER dos{};
+    IMAGE_NT_HEADERS64 nt{};
+    if (!read(base, &dos, sizeof dos) || dos.e_magic != IMAGE_DOS_SIGNATURE || dos.e_lfanew <= 0 ||
+        dos.e_lfanew > 4096 || base > UINTPTR_MAX - static_cast<unsigned>(dos.e_lfanew))
+        return matches;
+    const auto ntAddress = base + dos.e_lfanew;
+    if (!read(ntAddress, &nt, sizeof nt) || nt.Signature != IMAGE_NT_SIGNATURE ||
+        nt.FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64 || nt.OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC ||
+        nt.FileHeader.SizeOfOptionalHeader != sizeof(IMAGE_OPTIONAL_HEADER64) || !nt.FileHeader.NumberOfSections ||
+        nt.FileHeader.NumberOfSections > 96 || nt.OptionalHeader.SizeOfImage < sizeof nt ||
+        base > UINTPTR_MAX - nt.OptionalHeader.SizeOfImage)
+        return matches;
+
+    const auto sectionRva = static_cast<std::size_t>(dos.e_lfanew) + 24 + nt.FileHeader.SizeOfOptionalHeader;
+    std::vector<IMAGE_SECTION_HEADER> sections(nt.FileHeader.NumberOfSections);
+    const auto sectionBytes = sections.size() * sizeof sections[0];
+    if (sectionRva > nt.OptionalHeader.SizeOfImage || sectionBytes > nt.OptionalHeader.SizeOfImage - sectionRva ||
+        !read(base + sectionRva, sections.data(), sectionBytes))
+        return matches;
+
+    BytePattern parsed;
+    for (std::size_t index = 0; index < pattern.bytes.size(); ++index)
+        parsed.push_back(pattern.mask[index] ? pattern.bytes[index] : -1);
+    for (const auto &section : sections) {
+        if (!(section.Characteristics & IMAGE_SCN_MEM_EXECUTE))
             continue;
-        auto *start = base + s.VirtualAddress;
-        std::size_t size = s.Misc.VirtualSize;
-        if (size < p.bytes.size())
+        const auto size = section.Misc.VirtualSize;
+        if (section.VirtualAddress > nt.OptionalHeader.SizeOfImage ||
+            size > nt.OptionalHeader.SizeOfImage - section.VirtualAddress || size < parsed.size())
             continue;
-        for (std::size_t i = 0; i <= size - p.bytes.size(); ++i) {
-            bool ok = true;
-            for (std::size_t j = 0; j < p.bytes.size(); ++j)
-                if (p.mask[j] && start[i + j] != p.bytes[j]) {
-                    ok = false;
-                    break;
-                }
-            if (ok) {
-                out.push_back({(uintptr_t)(start + i)});
-                if (out.size() >= maxMatches)
-                    return out;
-            }
-        }
+        std::vector<std::uint8_t> bytes(size);
+        if (!read(base + section.VirtualAddress, bytes.data(), bytes.size()))
+            continue;
+        VisitPatternMatches(bytes, parsed, [&](std::size_t offset) {
+            matches.push_back({base + section.VirtualAddress + offset});
+            return matches.size() < maxMatches;
+        });
+        if (matches.size() >= maxMatches)
+            break;
     }
-    return out;
+    return matches;
 }
 std::optional<std::uintptr_t> ResolveRipRelative(std::uintptr_t instruction, std::size_t displacementOffset,
                                                  std::size_t instructionLength) {

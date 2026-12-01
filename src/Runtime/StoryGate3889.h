@@ -3,7 +3,9 @@
 #pragma once
 #include "ScriptThreadPool3889.h"
 #include "Program3889.h"
+#include "StoryState.h"
 #include "scripthookv_ce/runtime.h"
+#include "../Engine/BuildCatalog.h"
 #include <array>
 #include <cstring>
 namespace scripthookv_ce::runtime::story3889 {
@@ -11,39 +13,13 @@ inline constexpr std::uintptr_t GameStateRva = scripthookv_ce::game::legacy3889:
 inline constexpr std::uintptr_t NetworkInProgressRva = scripthookv_ce::game::legacy3889::NetworkProgress;
 inline constexpr std::uintptr_t NetworkObjectRva = scripthookv_ce::game::legacy3889::NetworkObject;
 inline constexpr std::uintptr_t SessionStateOffset = scripthookv_ce::game::legacy3889::SessionState;
-enum class Reason {
-    Allowed,
-    WrongBuild,
-    CodeMismatch,
-    Unreadable,
-    Loading,
-    NetworkActive,
-    MissingPersistent,
-    MalformedPool,
-    Changing
-};
-struct Snapshot {
-    std::uint32_t gameState{};
-    std::uint8_t networkInProgress{};
-    std::uintptr_t networkObject{};
-    std::int32_t sessionState{};
-    std::uintptr_t persistent{};
-    std::uint32_t persistentId{};
-    bool operator==(const Snapshot &) const = default;
-};
-struct Result {
-    Reason reason{Reason::Unreadable};
-    Snapshot snapshot{};
-    bool Allowed() const {
-        return reason == Reason::Allowed;
-    }
-};
+using story::Name;
+using story::Reason;
+using story::Result;
+using story::Snapshot;
+using story::Stability;
 inline bool ExactBuild(const scripthookv_ce::BuildInfo &build) noexcept {
-    constexpr auto hash = scripthookv_ce::game::legacy3889::Fingerprint;
-    return build.valid && build.family == scripthookv_ce::GameFamily::Legacy &&
-           build.build == scripthookv_ce::game::legacy3889::Build &&
-           build.imageSize == scripthookv_ce::game::legacy3889::ImageSize &&
-           build.timestamp == scripthookv_ce::game::legacy3889::Timestamp && build.sha256 == hash;
+    return game::Legacy3889Profile.Matches(build);
 }
 template <class T> bool Read(const registration3889::Reader &reader, std::uintptr_t address, T &value) noexcept {
     return reader.read && address >= 0x10000 && address <= UINTPTR_MAX - sizeof(T) &&
@@ -152,37 +128,5 @@ inline Result Inspect(const registration3889::Reader &reader, std::uintptr_t bas
     if (first.snapshot != second.snapshot)
         second.reason = Reason::Changing;
     return second;
-}
-// Worker requires sustained eligibility; every game callback independently
-// rechecks memory. A previous allow result is never a permission cache.
-class Stability {
-  public:
-    bool Observe(const Result &result, std::uint64_t now) noexcept {
-        if (!result.Allowed()) {
-            Reset();
-            return false;
-        }
-        if (!seen_ || result.snapshot != snapshot_ || now < since_) {
-            snapshot_ = result.snapshot;
-            since_ = now;
-            seen_ = true;
-            return false;
-        }
-        return now - since_ >= 2000;
-    }
-    void Reset() noexcept {
-        seen_ = false;
-        since_ = 0;
-    }
-
-  private:
-    Snapshot snapshot_{};
-    std::uint64_t since_{};
-    bool seen_{};
-};
-inline const char *Name(Reason reason) noexcept {
-    constexpr const char *names[]{"Allowed",       "WrongBuild",        "CodeMismatch",  "Unreadable", "Loading",
-                                  "NetworkActive", "MissingPersistent", "MalformedPool", "Changing"};
-    return names[static_cast<unsigned>(reason)];
 }
 } // namespace scripthookv_ce::runtime::story3889

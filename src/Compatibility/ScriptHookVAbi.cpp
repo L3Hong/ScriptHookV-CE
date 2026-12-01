@@ -1,8 +1,9 @@
+#include "../Engine/BuildCatalog.h"
 #include "scripthookv/script.h"
 #include "scripthookv_ce/runtime.h"
 #include "../Runtime/ScriptScheduler.h"
 #include "../Runtime/NativeRuntime.h"
-#include "../Runtime/NativeArgumentAdjustment3889.h"
+#include "../Runtime/BuildBackend.h"
 #include "../Runtime/GlobalRuntime.h"
 #include "scripthookv_ce/pools.h"
 #include <array>
@@ -11,8 +12,7 @@
 #include <new>
 #include "../Diagnostics/Logger.h"
 #include <sstream>
-#include "../Runtime/StoryGate3889.h"
-#include "../Engine/GameBuildProfile3889.h"
+
 #include "../Runtime/NativeFaultBoundary.h"
 #include "../Runtime/KeyboardRuntime.h"
 
@@ -201,8 +201,8 @@ extern "C" __declspec(dllexport) std::uint64_t *nativeCall() {
             return reject();
     }
     const auto prepare = [&] {
-        scripthookv_ce::runtime::nativeabi::Adjust(runtime.TranslationProfile(), g.hash,
-                                                   std::span<std::uint64_t>(g.args.data(), g.count));
+        if (const auto *backend = scripthookv_ce::runtime::FindBuildBackend(scripthookv_ce::Build()))
+            backend->adjustNativeArguments(g.hash, std::span<std::uint64_t>(g.args.data(), g.count));
         // Original nativeInit clears the buffers; successful repeated nativeCall
         // retains unwritten return bytes and vector scratch. Only failure zeroes
         // results. A completed call has drained m_nDataCount back to zero.
@@ -319,16 +319,15 @@ extern "C" __declspec(dllexport) int worldGetAllPickups(std::int32_t *arr, std::
 }
 
 extern "C" int ScriptHookVCEGetGameVersionImpl() {
-    return scripthookv_ce::runtime::story3889::ExactBuild(scripthookv_ce::Build())
-               ? scripthookv_ce::game::legacy3889::ScriptHookVersion
-               : -1;
+    const auto *profile = scripthookv_ce::game::FindBuildProfile(scripthookv_ce::Build());
+    return profile ? profile->sdkVersion : -1;
 }
 extern "C" __declspec(dllexport) GameVersionInfo getGameVersionInfo() {
-    // Original RVA 0x125f0 returns four uint16 file-version components in RAX.
-    const auto &version = scripthookv_ce::game::legacy3889::FileVersion;
-    return scripthookv_ce::runtime::story3889::ExactBuild(scripthookv_ce::Build())
-               ? GameVersionInfo{version[0], version[1], version[2], version[3]}
-               : GameVersionInfo{};
+    const auto *profile = scripthookv_ce::game::FindBuildProfile(scripthookv_ce::Build());
+    if (!profile)
+        return {};
+    const auto &version = profile->fileVersion;
+    return {version[0], version[1], version[2], version[3]};
 }
 extern "C" __declspec(dllexport) bool scriptsAreLaunchedUsingReloading() {
     return false;

@@ -1,12 +1,12 @@
 #include "NativeRuntime.h"
-#include "StoryGate3889.h"
+#include "../Engine/BuildCatalog.h"
 #include "NativeTranslationCache.h"
 #include "HandlerResolutionWatch.h"
 namespace scripthookv_ce::runtime {
 void NativeRuntime::ConfigureTranslation(const scripthookv_ce::BuildInfo &build) noexcept {
     InvalidateNativeValidation();
-    m_profile.store(story3889::ExactBuild(build) ? translation::Profile::Legacy3889
-                                                 : translation::Profile::Unsupported);
+    const auto *profile = game::FindBuildProfile(build);
+    m_profile.store(profile ? profile->translation : translation::Profile::Unsupported);
     ++m_translationEpoch;
 }
 translation::Result NativeRuntime::Translate(std::uint64_t hash) const noexcept {

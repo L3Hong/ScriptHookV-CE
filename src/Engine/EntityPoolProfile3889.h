@@ -1,5 +1,6 @@
 #pragma once
 #include "GameBuildResolver.h"
+#include "../Runtime/StoryGate3889.h"
 #include "../Runtime/CheckedEntityPools.h"
 namespace scripthookv_ce::game {
 struct PoolProfileReport {

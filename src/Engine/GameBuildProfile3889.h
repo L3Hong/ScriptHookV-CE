@@ -92,12 +92,4 @@ inline constexpr unsigned char Evidence_lookupPrologue[]{0x48, 0x89, 0x5c, 0x24,
                                                          0x8b, 0xf9, 0x48, 0x8d, 0x0d, 0xd3, 0x4d, 0x82};
 inline constexpr unsigned char Evidence_nativeSite[]{0x48, 0x8d, 0x4d, 0x97, 0x41, 0xff,
                                                      0xd0, 0x41, 0x83, 0x7f, 0x08, 0x00};
-inline constexpr char SignatureProgramLookup[] =
-    "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8D 0D ? ? ? ?";
-inline constexpr char SignatureProgramLookupCall[] = "48 8D 0D ? ? ? ? E8 ? ? ? ? 8B 13 4C 8D 0D";
-inline constexpr char SignatureInterpreterNative[] = "48 8D 4D 97 41 FF D0 41 83 7F 08 00";
-inline constexpr char SignatureStoryLoading[] = "8B 05 ? ? ? ? FF C8 83 F8 02 77 0C";
-inline constexpr char SignatureStoryNetwork[] = "48 8B 01 0F B6 15 ? ? ? ? 89 10";
-inline constexpr char SignatureStoryObject[] = "48 8B 0D ? ? ? ? 33 C0 48 85 C9 0F 84 ? ? ? ? E9 ? ? ? ?";
-inline constexpr char SignatureTimerBody[] = "48 8B 11 8B 05 ? ? ? ? 89 02 48 8D 64 24 08 FF 64 24 F8";
 } // namespace scripthookv_ce::game::legacy3889

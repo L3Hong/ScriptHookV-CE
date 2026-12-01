@@ -4,14 +4,13 @@
 #include "../Runtime/ScriptScheduler.h"
 #include "scripthookv_ce/pools.h"
 #include "../Runtime/NativeRuntime.h"
-#include "../Runtime/ScriptThreadContext3889.h"
+#include "../Runtime/BuildBackend.h"
 #include "../Runtime/SchedulerHook.h"
 #include "../Runtime/DispatchBootstrap.h"
 #include "../Runtime/EntityPoolRuntime.h"
 #include <atomic>
 #include <exception>
 #include "../Graphics/DevelopmentGraphics.h"
-#include "../Graphics/GraphicsActivation3889.h"
 
 namespace {
 std::atomic<scripthookv_ce::RuntimeState> g_state{scripthookv_ce::RuntimeState::Starting};
@@ -36,20 +35,20 @@ void Initialize(const BuildInfo &build) noexcept {
         } // Optional diagnostic cannot enable access or abort initialization.
     }
     runtime::NativeRuntime::Instance().ConfigureTranslation(build);
-    if (!build.valid || build.family == GameFamily::Unknown) {
+    const auto *backend = runtime::FindBuildBackend(build);
+    if (!backend) {
         g_state.store(RuntimeState::Unsupported);
         return;
     }
-    runtime::ConfigureRegistration3889(build);
-    runtime::thread3889::ConfigureTlsInspection(build.valid && build.family == GameFamily::Legacy &&
-                                                build.build == 3889);
+    backend->configure(build);
     // Fingerprinting alone is not sufficient to activate an in-process hook.
     // The resolver/validator stage must explicitly transition the runtime to Ready.
     g_state.store(RuntimeState::Starting);
 }
 
 void RequestShutdown() noexcept {
-    graphics::StopGraphicsActivation3889();
+    if (const auto *backend = runtime::FindBuildBackend(Build()))
+        backend->stopGraphics();
     graphics::DevelopmentGraphicsInstance().RequestStop();
     runtime::NativeRuntime::Instance().Production().Close();
     g_state.store(RuntimeState::ShuttingDown);

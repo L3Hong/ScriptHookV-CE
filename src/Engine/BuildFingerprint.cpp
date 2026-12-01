@@ -1,4 +1,5 @@
 #include "BuildFingerprint.h"
+#include "BuildCatalog.h"
 #include <bcrypt.h>
 #include <algorithm>
 #include <cwctype>
@@ -84,14 +85,6 @@ std::uint32_t ReadBuildNumber(const VS_FIXEDFILEINFO &fi) noexcept {
     return static_cast<std::uint32_t>(HIWORD(fi.dwFileVersionLS));
 }
 
-GameFamily FamilyForBuild(std::uint32_t build) noexcept {
-    if (build == 3889)
-        return GameFamily::Legacy;
-    if (build == 1158)
-        return GameFamily::Enhanced;
-    return GameFamily::Unknown;
-}
-
 BuildInfo ReadVersionInfo(const std::wstring &path) {
     BuildInfo b{};
     DWORD ignored = 0;
@@ -107,7 +100,7 @@ BuildInfo ReadVersionInfo(const std::wstring &path) {
     if (VerQueryValueW(data.data(), L"\\", reinterpret_cast<void **>(&fi), &length) && fi &&
         length >= sizeof(VS_FIXEDFILEINFO) && fi->dwSignature == 0xFEEF04BD) {
         b.build = ReadBuildNumber(*fi);
-        b.family = FamilyForBuild(b.build);
+        b.family = game::RecognizeVersion(b.build);
     }
     return b;
 }
@@ -149,6 +142,7 @@ BuildInfo InspectExecutable(const std::wstring &path) {
         if (!Sha256Handle(file, b.sha256))
             break;
         b.valid = true;
+        b.family = game::IdentifyExecutable(b);
     } while (false);
 
     CloseHandle(file);

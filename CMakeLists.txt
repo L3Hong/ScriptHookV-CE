@@ -11,43 +11,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
 
-add_library(ScriptHookV SHARED
-    src/Core/Core.cpp
-    src/Compatibility/ScriptHookVAbi.cpp
-    src/Engine/PatternScanner.cpp
-    src/Engine/BuildFingerprint.cpp
-    src/Engine/SignatureDatabase.cpp
-    src/Runtime/PluginManager.cpp
-    src/Runtime/ScriptScheduler.cpp
-    src/Runtime/SchedulerHook.cpp
-    src/Runtime/DispatchBootstrap.cpp
-    src/Runtime/SchedulerHook3889.cpp
-    src/Runtime/NativeRuntime.cpp
-    src/Runtime/NativeTranslation.cpp
-    src/Runtime/ScriptThreadContext3889.cpp
-    src/Runtime/Registration3889.cpp
-    src/Runtime/Registration3889Win.cpp
-    src/Runtime/GlobalRuntime.cpp
-    src/Runtime/GamePools.cpp
-    src/Runtime/EntityPoolRuntime.cpp
-    src/Loader/AsiLoader.cpp
-    src/Diagnostics/Logger.cpp
-    src/Graphics/ProcessTermination.cpp
-    src/Graphics/GraphicsRuntime.cpp
-    src/Graphics/Compositor.cpp
-    src/Graphics/PresentAdapter.cpp
-    src/Graphics/PresentBoundaryBridge.cpp
-    src/Graphics/PresentBoundaryTransaction.cpp
-    src/Graphics/SwapChainHook.cpp
-    src/Graphics/DxgiAbi.cpp
-    src/Graphics/DevelopmentGraphics.cpp
-    src/Graphics/GraphicsExports.cpp
-    src/Graphics/CreationCapture.cpp
-    src/Graphics/PresentCapture.cpp
-    src/Graphics/DxgiPresentTarget.cpp
-    src/Graphics/GraphicsActivation3889.cpp
-    src/Compatibility/ScriptHookV.def
-)
+add_library(ScriptHookV SHARED)
+add_subdirectory(src)
 target_include_directories(ScriptHookV PRIVATE include src)
 target_compile_options(ScriptHookV PRIVATE "/FI${CMAKE_CURRENT_SOURCE_DIR}/src/ProductionBuild.h")
 target_compile_definitions(ScriptHookV PRIVATE SCRIPTHOOKV_CE_BUILD SCRIPTHOOKV_CE_RUNTIME_DLL

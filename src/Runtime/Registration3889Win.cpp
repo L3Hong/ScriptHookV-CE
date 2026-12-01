@@ -1,4 +1,5 @@
 #include "Registration3889.h"
+#include "StoryGate3889.h"
 #include "NativeRuntime.h"
 #include <sstream>
 #include "ScriptThreadContext3889.h"
