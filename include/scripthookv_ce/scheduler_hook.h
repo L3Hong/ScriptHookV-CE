@@ -4,7 +4,7 @@
 // Private scheduler lifecycle interface; not part of the public SDK.
 // Validator must be process-lifetime resident, read-only, noexcept, and return
 // false unless Story Mode is independently established. NULL fails closed.
-using ScriptHookVCEStoryModeValidator=bool (__cdecl*)() noexcept;
+using ScriptHookVCEStoryModeValidator = bool(__cdecl *)() noexcept;
 #define SCRIPTHOOKV_CE_HOOK_API
 extern "C" {
 // May be armed from a controller/worker: performs no GTA calls and requires no

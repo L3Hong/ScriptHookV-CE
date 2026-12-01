@@ -16,17 +16,24 @@
 namespace {
 std::atomic<scripthookv_ce::RuntimeState> g_state{scripthookv_ce::RuntimeState::Starting};
 scripthookv_ce::BuildInfo g_build{};
-}
+} // namespace
 
 namespace scripthookv_ce {
-RuntimeState State() noexcept { return g_state.load(); }
-const BuildInfo& Build() noexcept { return g_build; }
+RuntimeState State() noexcept {
+    return g_state.load();
+}
+const BuildInfo &Build() noexcept {
+    return g_build;
+}
 
-void Initialize(const BuildInfo& build) noexcept {
+void Initialize(const BuildInfo &build) noexcept {
     g_build = build;
-    if(runtime::EntityPoolProductionState()==runtime::checked_pools::State::Disabled){
-        try {log::Write(log::Level::Info,"Compatibility.Pools policy=disabled lifetimeProtocol=unavailable rawHandlePointers=denied");}
-        catch(const std::exception&) {} // Optional diagnostic cannot enable access or abort initialization.
+    if (runtime::EntityPoolProductionState() == runtime::checked_pools::State::Disabled) {
+        try {
+            log::Write(log::Level::Info,
+                       "Compatibility.Pools policy=disabled lifetimeProtocol=unavailable rawHandlePointers=denied");
+        } catch (const std::exception &) {
+        } // Optional diagnostic cannot enable access or abort initialization.
     }
     runtime::NativeRuntime::Instance().ConfigureTranslation(build);
     if (!build.valid || build.family == GameFamily::Unknown) {
@@ -34,7 +41,8 @@ void Initialize(const BuildInfo& build) noexcept {
         return;
     }
     runtime::ConfigureRegistration3889(build);
-    runtime::thread3889::ConfigureTlsInspection(build.valid && build.family == GameFamily::Legacy && build.build == 3889);
+    runtime::thread3889::ConfigureTlsInspection(build.valid && build.family == GameFamily::Legacy &&
+                                                build.build == 3889);
     // Fingerprinting alone is not sufficient to activate an in-process hook.
     // The resolver/validator stage must explicitly transition the runtime to Ready.
     g_state.store(RuntimeState::Starting);
@@ -55,4 +63,4 @@ void RequestShutdown() noexcept {
     // Plugin unloading requires a verified owner-thread drain; not safe here.
     log::Shutdown();
 }
-}
+} // namespace scripthookv_ce

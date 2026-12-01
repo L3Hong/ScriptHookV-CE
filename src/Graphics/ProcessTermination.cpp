@@ -8,4 +8,4 @@ void SetProcessTerminating(bool terminating) noexcept {
 bool IsProcessTerminating() noexcept {
     return g_processTerminating.load(std::memory_order_acquire);
 }
-}
+} // namespace scripthookv_ce::graphics

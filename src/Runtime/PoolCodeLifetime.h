@@ -4,29 +4,51 @@
 namespace scripthookv_ce::runtime {
 // Coordinates ScriptHookVCE-owned checked code writes only. Other software's writes
 // are outside the candidate trust boundary; this is not an OS mapping lease.
-inline SRWLOCK poolCodeGate=SRWLOCK_INIT;
+inline SRWLOCK poolCodeGate = SRWLOCK_INIT;
 inline thread_local unsigned poolCodeReaders{};
 class PoolCodeReadLease {
     bool held{};
-public:
-    PoolCodeReadLease()=default;
-    PoolCodeReadLease(const PoolCodeReadLease&)=delete;
+
+  public:
+    PoolCodeReadLease() = default;
+    PoolCodeReadLease(const PoolCodeReadLease &) = delete;
     bool Acquire() noexcept {
-        if(held || (!poolCodeReaders && !TryAcquireSRWLockShared(&poolCodeGate)))return false;
-        ++poolCodeReaders;held=true;return true;
+        if (held || (!poolCodeReaders && !TryAcquireSRWLockShared(&poolCodeGate)))
+            return false;
+        ++poolCodeReaders;
+        held = true;
+        return true;
     }
-    void Release() noexcept {if(held){held=false;if(!--poolCodeReaders)ReleaseSRWLockShared(&poolCodeGate);}}
-    ~PoolCodeReadLease(){Release();}
+    void Release() noexcept {
+        if (held) {
+            held = false;
+            if (!--poolCodeReaders)
+                ReleaseSRWLockShared(&poolCodeGate);
+        }
+    }
+    ~PoolCodeReadLease() {
+        Release();
+    }
 };
 class PoolCodeWriteLease {
     bool held{};
-public:
+
+  public:
     PoolCodeWriteLease() noexcept {
-        if(!poolCodeReaders)held=TryAcquireSRWLockExclusive(&poolCodeGate)!=FALSE;
-        if(held)InvalidateNativeValidation();
+        if (!poolCodeReaders)
+            held = TryAcquireSRWLockExclusive(&poolCodeGate) != FALSE;
+        if (held)
+            InvalidateNativeValidation();
     }
-    PoolCodeWriteLease(const PoolCodeWriteLease&)=delete;
-    explicit operator bool()const noexcept{return held;}
-    ~PoolCodeWriteLease(){if(held){InvalidateNativeValidation();ReleaseSRWLockExclusive(&poolCodeGate);}}
+    PoolCodeWriteLease(const PoolCodeWriteLease &) = delete;
+    explicit operator bool() const noexcept {
+        return held;
+    }
+    ~PoolCodeWriteLease() {
+        if (held) {
+            InvalidateNativeValidation();
+            ReleaseSRWLockExclusive(&poolCodeGate);
+        }
+    }
 };
-}
+} // namespace scripthookv_ce::runtime

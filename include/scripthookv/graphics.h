@@ -8,13 +8,12 @@
 #define SCRIPTHOOKV_CE_GRAPHICS_SDK_API __declspec(dllimport)
 #endif
 
-using PresentCallback = void (*)(void* swapChain);
+using PresentCallback = void (*)(void *swapChain);
 
-SCRIPTHOOKV_CE_GRAPHICS_SDK_API int createTexture(const char* filename);
-SCRIPTHOOKV_CE_GRAPHICS_SDK_API void drawTexture(int id, int index, int level, int time,
-    float sizeX, float sizeY, float centerX, float centerY,
-    float posX, float posY, float rotation, float screenHeightScaleFactor,
-    float r, float g, float b, float a);
+SCRIPTHOOKV_CE_GRAPHICS_SDK_API int createTexture(const char *filename);
+SCRIPTHOOKV_CE_GRAPHICS_SDK_API void drawTexture(int id, int index, int level, int time, float sizeX, float sizeY,
+                                                 float centerX, float centerY, float posX, float posY, float rotation,
+                                                 float screenHeightScaleFactor, float r, float g, float b, float a);
 SCRIPTHOOKV_CE_GRAPHICS_SDK_API void presentCallbackRegister(PresentCallback callback);
 SCRIPTHOOKV_CE_GRAPHICS_SDK_API void presentCallbackUnregister(PresentCallback callback);
 

@@ -42,18 +42,18 @@ SCRIPTHOOKV_API void scriptUnregister(HMODULE module);
 SCRIPTHOOKV_API void scriptWait(DWORD milliseconds);
 SCRIPTHOOKV_API void nativeInit(std::uint64_t hash);
 SCRIPTHOOKV_API void nativePush64(std::uint64_t value);
-SCRIPTHOOKV_API std::uint64_t* nativeCall();
-SCRIPTHOOKV_API std::uint64_t* getGlobalPtr(int index);
+SCRIPTHOOKV_API std::uint64_t *nativeCall();
+SCRIPTHOOKV_API std::uint64_t *getGlobalPtr(int index);
 SCRIPTHOOKV_API eGameVersion getGameVersion();
 SCRIPTHOOKV_API GameVersionInfo getGameVersionInfo();
 SCRIPTHOOKV_API bool scriptsAreLaunchedUsingReloading();
 SCRIPTHOOKV_API bool nativeCanExecuteInThisContext();
 SCRIPTHOOKV_API void keyboardHandlerRegister(KeyboardHandler function);
 SCRIPTHOOKV_API void keyboardHandlerUnregister(KeyboardHandler function);
-SCRIPTHOOKV_API unsigned char* getScriptHandleBaseAddress(int handle);
-SCRIPTHOOKV_API int worldGetAllPeds(int* handles, int capacity);
-SCRIPTHOOKV_API int worldGetAllVehicles(int* handles, int capacity);
-SCRIPTHOOKV_API int worldGetAllObjects(int* handles, int capacity);
-SCRIPTHOOKV_API int worldGetAllPickups(int* handles, int capacity);
+SCRIPTHOOKV_API unsigned char *getScriptHandleBaseAddress(int handle);
+SCRIPTHOOKV_API int worldGetAllPeds(int *handles, int capacity);
+SCRIPTHOOKV_API int worldGetAllVehicles(int *handles, int capacity);
+SCRIPTHOOKV_API int worldGetAllObjects(int *handles, int capacity);
+SCRIPTHOOKV_API int worldGetAllPickups(int *handles, int capacity);
 
 #undef SCRIPTHOOKV_API

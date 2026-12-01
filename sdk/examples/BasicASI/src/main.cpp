@@ -7,7 +7,7 @@ void ScriptMain() {
         scriptWait(0);
     }
 }
-}
+} // namespace
 
 BOOL WINAPI DllMain(HMODULE module, DWORD reason, LPVOID) {
     switch (reason) {

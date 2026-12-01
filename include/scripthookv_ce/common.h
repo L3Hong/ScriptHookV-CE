@@ -9,8 +9,17 @@ namespace scripthookv_ce {
 inline constexpr std::uint32_t kAbiMajor = 1;
 inline constexpr std::uint32_t kAbiMinor = 0;
 
-enum class GameFamily : std::uint8_t { Unknown, Legacy, Enhanced };
-enum class RuntimeState : std::uint8_t { Starting, Ready, Unsupported, ShuttingDown };
+enum class GameFamily : std::uint8_t {
+    Unknown,
+    Legacy,
+    Enhanced
+};
+enum class RuntimeState : std::uint8_t {
+    Starting,
+    Ready,
+    Unsupported,
+    ShuttingDown
+};
 
 struct BuildInfo {
     GameFamily family{GameFamily::Unknown};
@@ -20,4 +29,4 @@ struct BuildInfo {
     std::array<std::uint8_t, 32> sha256{};
     bool valid{false};
 };
-}
+} // namespace scripthookv_ce
