@@ -75,7 +75,7 @@ an SDK export does not guarantee compatibility with every third-party ASI.
 Texture uploads require a compatible legacy D3DX11 installation. Unsupported
 game builds or execution contexts are rejected; plugin hot unloading is unsupported.
 
-Current source builds have not completed live game acceptance. See
+The maintainer reports a successful in-game test of the updated runtime. See
 [COMPATIBILITY.md](COMPATIBILITY.md) for supported behavior and known limitations.
 
 ## Contributing

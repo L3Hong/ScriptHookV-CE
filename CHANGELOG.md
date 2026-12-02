@@ -1,6 +1,6 @@
 # ScriptHookV CE changelog
 
-## Unreleased
+## 0.1.1 Preview - 2026-12-02
 
 - Select exact build profiles and explicit runtime backends through a catalogue,
   separating shared startup/SDK services from the existing 3889 implementation.
@@ -14,6 +14,11 @@
 - Standardize handwritten C++ formatting and document the source/update workflow.
 - Freeze DLL export names and ordinals in regression manifests, explicitly pin
   production marker ordinals, and add engine and SDK linkage checks.
+- Add `build-release.bat` to configure and build Release with an installed
+  Visual Studio toolchain.
+- Record the maintainer's successful in-game test of the updated runtime.
+
+## 0.1.0 Preview
 
 - Package the public SDK with a standalone Visual Studio ASI starter project.
 - Discover ASI plugins in both the game root and `ASI` subdirectory, with root

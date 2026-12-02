@@ -28,11 +28,12 @@ validation paths. Compatibility with every Windows update, driver, renderer or
 overlay has not been established. Unsupported conditions fail closed.
 
 The original NativeTrainer has historical functional validation with inherited
-code. Its binaries and SDK archive are not included. The fresh source extraction
-and its compiled outputs have not completed combined live acceptance, including
-shutdown and cleanup. No performance or universal plugin compatibility claim is
-made. String-return lifetimes, broader native signatures and all pool workloads
-have not been exhaustively verified.
+code. Its binaries and SDK archive are not included. The maintainer reports a
+successful in-game test of the updated runtime for the 0.1.1 preview. The exact
+plugin set and individual test cases were not recorded, so this does not establish
+complete coverage of shutdown, cleanup or every SDK feature. No performance or
+universal plugin compatibility claim is made. String-return lifetimes, broader
+native signatures and all pool workloads have not been exhaustively verified.
 
 GTA V Enhanced, other game versions, Online, anti-cheat bypass and hot reload are
 unsupported. `nativeCanExecuteInThisContext()` retains the compatibility return
