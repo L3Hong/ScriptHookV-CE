@@ -1,0 +1,26 @@
+LIBRARY ScriptHookV.dll
+EXPORTS
+    ?createTexture@@YAHPEBD@Z @1
+    ?drawTexture@@YAXHHHHMMMMMMMMMMMM@Z @2
+    ?getGameVersion@@YA?AW4eGameVersion@@XZ @3
+    ?getGameVersionInfo@@YA?AUGameVersionInfo@@XZ @4
+    ?getGlobalPtr@@YAPEA_KH@Z @5
+    ?getScriptHandleBaseAddress@@YAPEAEH@Z @6
+    ?keyboardHandlerRegister@@YAXP6AXKGEHHHH@Z@Z @7
+    ?keyboardHandlerUnregister@@YAXP6AXKGEHHHH@Z@Z @8
+    ?nativeCall@@YAPEA_KXZ @9
+    ?nativeCanExecuteInThisContext@@YA_NXZ @10
+    ?nativeInit@@YAX_K@Z @11
+    ?nativePush64@@YAX_K@Z @12
+    ?presentCallbackRegister@@YAXP6AXPEAX@Z@Z @13
+    ?presentCallbackUnregister@@YAXP6AXPEAX@Z@Z @14
+    ?scriptRegister@@YAXPEAUHINSTANCE__@@P6AXXZ@Z @15
+    ?scriptRegisterAdditionalThread@@YAXPEAUHINSTANCE__@@P6AXXZ@Z @16
+    ?scriptUnregister@@YAXP6AXXZ@Z @17
+    ?scriptUnregister@@YAXPEAUHINSTANCE__@@@Z @18
+    ?scriptWait@@YAXK@Z @19
+    ?scriptsAreLaunchedUsingReloading@@YA_NXZ @20
+    ?worldGetAllObjects@@YAHPEAHH@Z @21
+    ?worldGetAllPeds@@YAHPEAHH@Z @22
+    ?worldGetAllPickups@@YAHPEAHH@Z @23
+    ?worldGetAllVehicles@@YAHPEAHH@Z @24

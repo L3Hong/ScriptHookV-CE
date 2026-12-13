@@ -1,0 +1,6 @@
+LIBRARY ScriptHookV.dll
+EXPORTS
+    shceQueryModernRuntimeInfoV1 @140
+    shceModernNativeInitV1 @141
+    shceModernNativePush64V1 @142
+    shceModernNativeCallV1 @143
