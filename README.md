@@ -9,7 +9,7 @@ ScriptHookV CE is an independent Windows x64 runtime, ASI loader and C++ SDK for
 | Legacy |1.0.3889.0|`GTA5.exe`|DirectX 11|
 | Enhanced |1.0.1158.16|`GTA5_Enhanced.exe`|DirectX 12 with D3D11On12 interop|
 
-Only the exact supported executable profiles are admitted. Other game revisions may work but untested, GTA Online is unsupported. ScriptHookV CE does not replace game files or provide game content.
+Only the exact supported executable profiles are tested. Other game revisions may work but untested, GTA Online is unsupported. ScriptHookV CE does not replace game files or provide game content.
 
 ## Download and install
 
