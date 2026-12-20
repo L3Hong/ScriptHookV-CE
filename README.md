@@ -1,6 +1,6 @@
 # ScriptHookV CE
 
-ScriptHookV CE is an independent Windows x64 runtime, ASI loader and C++ SDK for Grand Theft Auto V **Story Mode**.
+ScriptHookV CE is an independent GTAV Engine & Scripthook, ASI loader and C++ SDK for Grand Theft Auto V **Story Mode**.
 
 ## Supported executables
 
